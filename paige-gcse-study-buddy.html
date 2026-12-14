@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="ocean" data-irlen="none" data-dyslexia="false" data-energy="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arm-McL Academy | Paige's GCSE Maths &amp; English Study Buddy</title>
+  <style>
+    /* ==========================================================================
+       SHARED CSS DESIGN TOKENS (Arm-McL Academy v3.0.0 Compatible)
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --letter-spacing: 0.01em;
+      --word-spacing: 0.02em;
+      --line-height: 1.6;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      /* Default Theme: Ocean Calm */
+      --bg-page: #071921;
+      --bg-surface: #0d2633;
+      --bg-card: #123344;
+      --bg-elevated: #184359;
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --accent-primary: #2dd4bf;
+      --accent-primary-ink: #042f2e;
+      --accent-secondary: #60a5fa;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #fda4af;
+      --border-subtle: rgba(125, 211, 252, 0.26);
+      --focus-ring: #fde047;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --irlen-tint: transparent;
+    }
+
+    /* Theme: Graffiti Neon */
+    html[data-theme="graffiti"] {
+      --bg-page: #0b0f19;
+      --bg-surface: #131a2b;
+      --bg-card: #192238;
+      --bg-elevated: #222e4a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #f472b6;
+      --accent-primary-ink: #1f0512;
+      --accent-secondary: #38bdf8;
+      --accent-success: #34d399;
+      --accent-warning: #fbbf24;
+      --accent-danger: #fb7185;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --focus-ring: #facc15;
+    }
+
+    /* Theme: Sunset Coral */
+    html[data-theme="sunset"] {
+      --bg-page: #181116;
+      --bg-surface: #241921;
+      --bg-card: #2f212b;
+      --bg-elevated: #3d2b38;
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: #fdba74;
+      --accent-primary: #fb7185;
+      --accent-primary-ink: #27060c;
+      --accent-secondary: #fbbf24;
+      --accent-success: #4ade80;
+      --accent-warning: #fde047;
+      --accent-danger: #fca5a5;
+      --border-subtle: rgba(253, 186, 116, 0.26);
+      --focus-ring: #fde047;
+    }
+
+    /* Theme: High-Contrast Solar (#000000 / #FACC15 WCAG AAA) */
+    html[data-theme="solar"] {
+      --bg-page: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-card: #121212;
+      --bg-elevated: #1c1c1c;
+      --text-primary: #facc15;
+      --text-secondary: #fef08a;
+      --text-muted: #fde047;
+      --accent-primary: #facc15;
+      --accent-primary-ink: #000000;
+      --accent-secondary: #ffffff;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #ff6b6b;
+      --border-subtle: #facc15;
+      --focus-ring: #ffffff;
+      --shadow-card: none;
+    }
+
+    /* Non-blocking Irlen Reading Overlays */
+    html[data-irlen="peach"] { --irlen-tint: rgba(255, 183, 128, 0.14); }
+    html[data-irlen="aqua"]  { --irlen-tint: rgba(103, 232, 249, 0.13); }
+    html[data-irlen="rose"]  { --irlen-tint: rgba(244, 114, 182, 0.13); }
+    html[data-irlen="mint"]  { --irlen-tint: rgba(110, 231, 183, 0.13); }
+
+    /* Dyslexia Spacing Mode */
+    html[data-dyslexia="true"] {
+      --letter-spacing: 0.06em;
+      --word-spacing: 0.16em;
+      --line-height: 1.85;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      min-height: 100vh;
+    }
+
+    .irlen-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--irlen-tint);
+      pointer-events: none;
+      z-index: 9998;
+      transition: background 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      z-index: 10000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 18px 64px;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #04131d;
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* 3-Gate Offline Boot Bar */
+    .boot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .boot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .boot-pill.ok {
+      border-color: rgba(74, 222, 128, 0.45);
+      color: var(--accent-success);
+    }
+
+    .boot-pill.warn {
+      border-color: rgba(250, 204, 21, 0.5);
+      color: var(--accent-warning);
+    }
+
+    /* Buttons (Minimum 48px x 48px WCAG Touch Target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-primary);
+    }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: #04131d;
+      border-color: var(--accent-secondary);
+      font-weight: 700;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-secondary);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+    }
+
+    /* Accessibility & Energy Toolbar */
+    .a11y-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    select.control-select,
+    input.control-input,
+    textarea.control-textarea {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    select.control-select {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    textarea.control-textarea {
+      min-height: 94px;
+      resize: vertical;
+      width: 100%;
+    }
+
+    /* Non-Blocking Status Toast */
+    .status-toast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border-left: 5px solid var(--accent-primary);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .status-toast[hidden] {
+      display: none;
+    }
+
+    /* Focus My Energy Banner (DO NOW + QUICK WIN) */
+    .energy-banner {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .energy-banner-copy {
+      flex: 1 1 560px;
+    }
+
+    .energy-banner-copy h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--accent-primary);
+    }
+
+    .energy-banner-copy p {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .energy-quick-win {
+      margin: 0 !important;
+      font-size: 0.9rem !important;
+      color: var(--text-secondary) !important;
+    }
+
+    /* Progress Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: var(--accent-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25);
+    }
+
+    .tab-pill {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-pill {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .module-panel {
+      display: none;
+    }
+    .module-panel.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .studio-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+      color: var(--accent-primary);
+    }
+
+    .info-card ul, .info-card ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 8px;
+    }
+
+    /* 5 Fresh Ideas Spark Cards */
+    .spark-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spark-card.selected-spark {
+      border: 2px solid var(--accent-success);
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22);
+    }
+
+    .spark-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lens-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spark-card h3 {
+      margin: 0;
+      font-size: 1.14rem;
+    }
+
+    .spark-card p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Bridge Roadmap Stage Cards */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stage-card[hidden] {
+      display: none;
+    }
+
+    .stage-card.dimmed {
+      opacity: 0.45;
+    }
+
+    .stage-card.highlighted {
+      border: 2px solid var(--accent-primary);
+    }
+
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--bg-elevated);
+      color: var(--accent-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .energy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .energy-deep {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .energy-steady {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .energy-low {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    .where-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-secondary);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-size: 0.93rem;
+    }
+
+    .where-box a {
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Resource Directory Cards */
+    .res-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .res-card.pinned {
+      border: 2px solid var(--accent-warning);
+    }
+
+    .res-card h3 {
+      margin: 4px 0 6px;
+      font-size: 1.12rem;
+      color: var(--accent-primary);
+    }
+
+    .res-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Study Timer */
+    .timer-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--accent-primary);
+      margin: 10px 0 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q legend {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .quiz-option input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .quiz-explanation {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      font-size: 0.93rem;
+    }
+
+    .diag-box {
+      background: var(--bg-elevated);
+      border-left: 5px solid var(--accent-success);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .print-only-header {
+      display: none;
+    }
+
+    footer.app-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (Clean A4 GCSE Catch-Up Roadmap & Cheat Sheet)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .irlen-overlay,
+      .skip-link,
+      .top-header,
+      .status-toast,
+      .energy-banner,
+      .progress-strip,
+      .module-nav,
+      .filter-bar,
+      .no-print,
+      footer.app-footer {
+        display: none !important;
+      }
+
+      .app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-only-header h1 {
+        margin: 0 0 4px;
+        font-size: 15pt;
+        color: #000000;
+      }
+
+      .print-only-header p {
+        margin: 0;
+        font-size: 9pt;
+        color: #222222;
+      }
+
+      /* Print Tab 2 (Bridge Roadmap) + Tab 4 Cheat Sheets */
+      .module-panel {
+        display: none !important;
+      }
+      #panel-roadmap,
+      #panel-buddy {
+        display: block !important;
+      }
+
+      .hero-card,
+      .stage-card,
+      .info-card,
+      .where-box,
+      .check-item {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #333333 !important;
+        box-shadow: none !important;
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+
+      .stage-card[hidden] {
+        display: block !important;
+      }
+
+      .hero-card h2,
+      .info-card h3,
+      .stage-card h3,
+      .where-box a {
+        color: #000000 !important;
+      }
+
+      .studio-tag,
+      .subject-pill,
+      .energy-pill {
+        background: #eeeeee !important;
+        color: #000000 !important;
+        border: 1px solid #666666 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="irlen-overlay" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Paige's GCSE Study Buddy</a>
+
+  <div class="app-shell">
+    <!-- PRINT-ONLY HEADER -->
+    <div class="print-only-header">
+      <h1>Arm-McL Academy &mdash; Paige's GCSE Maths &amp; English Catch-Up Roadmap &amp; Cheat Sheet</h1>
+      <p id="print-meta-line">Years 8–10 Bridge Checklist + Where to Look + Maths &amp; English Quick Reference</p>
+    </div>
+
+    <!-- HEADER & 3-GATE BOOT CHECK -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <div class="brand-badge" aria-hidden="true">SB</div>
+          <div>
+            <h1>Arm-McL Academy: Paige's GCSE Study Buddy</h1>
+            <p class="brand-subtitle">Years 8–10 Maths &amp; English Catch-Up Bridge &bull; Built for Paige (15)</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn" id="tts-btn" hidden aria-label="Read current tab aloud">
+            <span aria-hidden="true">&#128266;</span> <span id="tts-label">Read Aloud</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="print-sheet-btn">
+            <span aria-hidden="true">&#128424;</span> Print Roadmap &amp; Cheat Sheet
+          </button>
+          <button type="button" class="btn btn-primary" id="copy-academy-btn">
+            <span aria-hidden="true">&#128203;</span> Copy Progress for Academy App
+          </button>
+          <button type="button" class="btn" id="export-json-btn">
+            <span aria-hidden="true">&#128190;</span> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-GATE OFFLINE BOOT STATUS -->
+      <div class="boot-bar" aria-label="Offline and hardware readiness status">
+        <span class="boot-pill" id="gate-storage">Checking Offline Storage...</span>
+        <span class="boot-pill" id="gate-voice">Checking Voice Reader...</span>
+        <span class="boot-pill" id="gate-crypto">Checking Local Context...</span>
+      </div>
+
+      <div class="a11y-bar" role="region" aria-label="Energy filter and display preferences">
+        <div class="control-group">
+          <label for="energy-select">Today's Brain Energy</label>
+          <select id="energy-select" class="control-select">
+            <option value="all">Show All Catch-Up Stages</option>
+            <option value="deep">Sharp &amp; Ready (Deep Work)</option>
+            <option value="steady">Steady &amp; Practical (Steady Work)</option>
+            <option value="low">Tired / Low Brainpower (Low Drain)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="theme-select">Study Theme</label>
+          <select id="theme-select" class="control-select">
+            <option value="ocean">Ocean Calm (Default)</option>
+            <option value="graffiti">Graffiti Neon</option>
+            <option value="sunset">Sunset Coral</option>
+            <option value="solar">High-Contrast Solar (Black/Yellow)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="irlen-select">Irlen Reading Tint</label>
+          <select id="irlen-select" class="control-select">
+            <option value="none">None</option>
+            <option value="peach">Soft Peach</option>
+            <option value="aqua">Cool Aqua</option>
+            <option value="rose">Gentle Rose</option>
+            <option value="mint">Calm Mint</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="scale-select">Text Size</label>
+          <select id="scale-select" class="control-select">
+            <option value="1">Standard (100%)</option>
+            <option value="1.15">Large (115%)</option>
+            <option value="1.3">Extra Large (130%)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="dyslexia-btn">Reading Spacing</label>
+          <button type="button" id="dyslexia-btn" class="btn" aria-pressed="false">
+            Dyslexia Spacing: Off
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NON-BLOCKING ARIA TOAST -->
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden>
+      <span id="status-text"></span>
+      <button type="button" class="btn" id="dismiss-toast-btn" aria-label="Dismiss notification">OK</button>
+    </div>
+
+    <!-- FOCUS MY ENERGY CALLOUT (DO NOW + QUICK WIN) -->
+    <section class="energy-banner" aria-label="Energy-matched recommendation">
+      <div class="energy-banner-copy">
+        <h2 id="energy-heading">&#9889; Energy Match: Steady &amp; Practical (Default Catch-Up Pace)</h2>
+        <p id="energy-do-now">
+          <strong>DO NOW:</strong> Start with <strong>Stage 1 (Maths Number &amp; Percentages Bridge)</strong> or <strong>Stage 2 (English Real-Life Reading &amp; Inference)</strong> in Tab 2—no blank-page stress, clear step-by-step wins.
+        </p>
+        <p class="energy-quick-win" id="energy-quick-win">
+          <strong>QUICK WIN (~5–10 min):</strong> Take the 10-question diagnostic in Tab 5 or run one Corbettmaths 5-a-day warmup in Tab 3.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" id="jump-roadmap-btn">Open Bridge Roadmap &rarr;</button>
+    </section>
+
+    <!-- PROGRESS STRIP -->
+    <section class="progress-strip" aria-label="GCSE catch-up progress">
+      <div class="stat-card">
+        <div class="stat-label">Chosen Study Approach</div>
+        <div class="stat-value" id="stat-spark" style="font-size: 1.02rem; line-height: 1.3;">Not Picked Yet</div>
+        <div class="stat-label" id="stat-spark-sub">Pick 1 of 5 sparks in Tab 1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Catch-Up Activities Done</div>
+        <div class="stat-value" id="stat-steps">0 / 18</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-steps"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bridge Diagnostic Score</div>
+        <div class="stat-value" id="stat-quiz">0 / 10</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-quiz"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Focus Timer Sessions</div>
+        <div class="stat-value" id="stat-sessions">0 Done</div>
+        <div class="stat-label">10, 15, or 25 min sprints</div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="module-nav" role="tablist" aria-label="GCSE Study Buddy sections">
+      <button type="button" role="tab" class="tab-btn" id="tab-sparks" aria-selected="true" aria-controls="panel-sparks" data-target="panel-sparks">
+        <span>1. 5 Fresh Catch-Up Sparks</span>
+        <span class="tab-pill">Start Here</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" data-target="panel-roadmap">
+        <span>2. Years 8–10 Bridge Roadmap</span>
+        <span class="tab-pill" id="pill-steps">0/18 Tasks</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-places" aria-selected="false" aria-controls="panel-places" data-target="panel-places">
+        <span>3. Where to Look (UK Sites)</span>
+        <span class="tab-pill">8 Free Hubs</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-buddy" aria-selected="false" aria-controls="panel-buddy" data-target="panel-buddy">
+        <span>4. Timer, Cheat Sheets &amp; Plan</span>
+        <span class="tab-pill">Tools</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-target="panel-quiz">
+        <span>5. Bridge Diagnostic Quiz</span>
+        <span class="tab-pill" id="pill-quiz">0/10 Quiz</span>
+      </button>
+    </nav>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           TAB 1: 5 FRESH CATCH-UP SPARKS (MINDSET & STRATEGY)
+           ==================================================================== -->
+      <section id="panel-sparks" class="module-panel active" role="tabpanel" aria-labelledby="tab-sparks">
+        <article class="hero-card">
+          <span class="studio-tag">Zero-Guilt GCSE Catch-Up Strategy</span>
+          <h2>5 Fresh Ways to Bridge Years 8–10 Fast</h2>
+          <p>
+            Missing Years 8–10 does <strong>not</strong> mean starting from zero or sitting through hundreds of hours of boring catch-up. UK GCSE Maths and English are built on a small set of core patterns that repeat every year. Pick the study angle below that feels most like you:
+          </p>
+        </article>
+
+        <div class="spark-card" id="spark-1">
+          <div class="spark-header">
+            <span class="lens-badge">1. &#128293; Contrarian Take &bull; The 12-Building-Block Shortcut</span>
+            <button type="button" class="btn btn-primary select-spark-btn" data-spark="The 12-Building-Block Shortcut">
+              Choose This Approach
+            </button>
+          </div>
+          <h3>You don't need 3 years of worksheets—80% of GCSE Maths &amp; English comes from 12 core skills!</h3>
+          <p>
+            British schools teach a "spiral curriculum": Year 8, Year 9, and Year 10 revisit the exact same foundations (fractions, ratios, equations, and analysing how writers use language). Master those 12 bridge topics first and Year 11 lessons suddenly click into place.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-2">
+          <div class="spark-header">
+            <span class="lens-badge">2. &#128214; Real-Life Story Hook &bull; True Stories, Sport &amp; Your 5-Year Plan</span>
+            <button type="button" class="btn btn-primary select-spark-btn" data-spark="True Stories, Sport & 5-Year Plan">
+              Choose This Approach
+            </button>
+          </div>
+          <h3>Connect every English text and Maths problem to real people, athletic performance, and your own 5-year goals.</h3>
+          <p>
+            Skip abstract, disconnected exercises. Practise English non-fiction reading on real athlete comebacks, true-life features, and persuasive speeches—and practise Maths percentages, averages, and speed-distance ratios using real-world stats and life budgets.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-3">
+          <div class="spark-header">
+            <span class="lens-badge">3. &#128202; Data &amp; Evidence Angle &bull; The 20-Minute Daily Compounding Rule</span>
+            <button type="button" class="btn btn-primary select-spark-btn" data-spark="20-Minute Daily Compounding Rule">
+              Choose This Approach
+            </button>
+          </div>
+          <h3>1 Maths topic + 5 questions + 1 short English paragraph a day = 150+ mastered skills in 10 weeks.</h3>
+          <p>
+            Cramming for 3 hours on a Sunday causes burnout and low retention. Doing one 10-minute Corbettmaths 5-a-day warmup plus one 10-minute English analysis block five days a week builds unstoppable exam stamina without wrecking your evenings.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-4">
+          <div class="spark-header">
+            <span class="lens-badge">4. &#9989; Practical Playbook &bull; The "Watch &rarr; Try &rarr; Teach Back" Loop</span>
+            <button type="button" class="btn btn-primary select-spark-btn" data-spark="Watch -> Try -> Teach Back Loop">
+              Choose This Approach
+            </button>
+          </div>
+          <h3>Never stare at a question you haven't seen before—follow a strict 3-step loop.</h3>
+          <p>
+            Step 1: Watch a 5-minute video explanation (Corbettmaths or Mr Bruff). Step 2: Try 5 untimed questions with the worked mark scheme right beside you. Step 3: Write the rule in 2 simple sentences in your Study Buddy Notes as if explaining it to a friend.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-5">
+          <div class="spark-header">
+            <span class="lens-badge">5. &#127919; What Most Students Miss &bull; Mark-Scheme Engineering</span>
+            <button type="button" class="btn btn-primary select-spark-btn" data-spark="Mark-Scheme Engineering">
+              Choose This Approach
+            </button>
+          </div>
+          <h3>Learning how UK examiners award "method marks" is worth 1 to 2 full grades immediately.</h3>
+          <p>
+            In GCSE Maths, writing clear working lines earns up to 75% of the marks even if your final number slips. In GCSE English, using a repeatable "What &rarr; How &rarr; Why" paragraph frame unlocks reliable marks on every single reading paper.
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: YEARS 8–10 BRIDGE ROADMAP & ACTIVITIES (ENERGY + SUBJECT FILTER)
+           ==================================================================== -->
+      <section id="panel-roadmap" class="module-panel" role="tabpanel" aria-labelledby="tab-roadmap">
+        <article class="hero-card">
+          <span class="studio-tag">Step-by-Step Catch-Up Plan</span>
+          <h2>Years 8–10 GCSE Maths &amp; English Bridge Roadmap</h2>
+          <p>
+            Each stage tells you <strong>exactly where to look</strong> and gives you <strong>3 concrete activities to do</strong>. Filter by subject or match your current brain energy above so you always know your next move.
+          </p>
+          <div class="filter-bar no-print" role="group" aria-label="Filter roadmap by subject">
+            <button type="button" class="btn subj-filter-btn" data-subj="all" aria-pressed="true">All 6 Stages (Maths + English)</button>
+            <button type="button" class="btn subj-filter-btn" data-subj="maths" aria-pressed="false">GCSE Maths Bridge Only</button>
+            <button type="button" class="btn subj-filter-btn" data-subj="english" aria-pressed="false">GCSE English Bridge Only</button>
+          </div>
+        </article>
+
+        <!-- STAGE 1: MATHS -->
+        <div class="stage-card" data-subj="maths" data-tier="steady">
+          <div class="stage-top">
+            <h3>Stage 1: Number, Fractions, Percentages &amp; Ratio (Years 8–9 Core)</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE Maths</span>
+              <span class="energy-pill energy-steady">&#128993; Steady Work &bull; High Payoff</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://corbettmaths.com/contents/" target="_blank" rel="noopener noreferrer">Corbettmaths Videos 135–146 &amp; 238</a> &bull;
+            <a href="https://www.mathsgenie.co.uk/gcse.html" target="_blank" rel="noopener noreferrer">Maths Genie Grade 3–4 Number</a> &bull;
+            <a href="https://www.bbc.co.uk/bitesize/subjects/z38pycw" target="_blank" rel="noopener noreferrer">BBC Bitesize GCSE Maths</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="m1_a" />
+            <span><strong>Activity 1 (Daily Warmup):</strong> Complete one <em>Corbettmaths 5-a-day</em> (Foundation or Numeracy level) and check your working against the PDF answers.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m1_b" />
+            <span><strong>Activity 2 (Real-Life Percentages):</strong> Practise percentage increase/decrease multipliers (e.g., &times;1.20 for +20%, &times;0.85 for 15% off) on 8 real-world price and fitness stats problems.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m1_c" />
+            <span><strong>Activity 3 (Sharing Ratios):</strong> Solve 6 "divide an amount in a given ratio" questions (Add parts &rarr; Divide total &rarr; Multiply each share).</span>
+          </label>
+        </div>
+
+        <!-- STAGE 2: ENGLISH -->
+        <div class="stage-card" data-subj="english" data-tier="steady">
+          <div class="stage-top">
+            <h3>Stage 2: English Language Reading &amp; "What–How–Why" Inference</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE English</span>
+              <span class="energy-pill energy-steady">&#128993; Steady Work &bull; Reading Craft</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://www.bbc.co.uk/bitesize/examspecs/zcbchv4" target="_blank" rel="noopener noreferrer">BBC Bitesize GCSE English Language</a> &bull;
+            <a href="https://www.youtube.com/@mrbruff" target="_blank" rel="noopener noreferrer">Mr Bruff Paper 1 Q1–Q4 &amp; Paper 2 Q1–Q4</a> &bull;
+            <a href="https://www.thenational.academy/" target="_blank" rel="noopener noreferrer">Oak National Academy KS4 English</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="e1_a" />
+            <span><strong>Activity 1 (True-Story Fact Hunt):</strong> Read one real-life newspaper feature or biography extract and list 4 explicit facts (Paper 2 Question 1 style).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e1_b" />
+            <span><strong>Activity 2 (Language Microscope):</strong> Pick 3 strong verbs, adjectives, or metaphors from the extract and write a 4-sentence <em>What &rarr; How &rarr; Why</em> paragraph explaining their effect on the reader.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e1_c" />
+            <span><strong>Activity 3 (Viewpoint Comparison):</strong> Compare two real-world articles on the same topic (e.g., elite sport pressure or technology) and list 2 differences in how the writers feel.</span>
+          </label>
+        </div>
+
+        <!-- STAGE 3: MATHS -->
+        <div class="stage-card" data-subj="maths" data-tier="deep">
+          <div class="stage-top">
+            <h3>Stage 3: Algebra Foundations, Equations &amp; Straight-Line Graphs</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE Maths</span>
+              <span class="energy-pill energy-deep">&#128308; Deep Work &bull; Core Algebra</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://www.mathsgenie.co.uk/gcse.html" target="_blank" rel="noopener noreferrer">Maths Genie Grade 3–5 Algebra</a> &bull;
+            <a href="https://corbettmaths.com/contents/" target="_blank" rel="noopener noreferrer">Corbettmaths Videos 110–115 (Equations) &amp; 186–194 (Graphs)</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="m2_a" />
+            <span><strong>Activity 1 (Expanding &amp; Factorising):</strong> Simplify 8 expressions, expand single brackets like <strong>3(2x &minus; 4)</strong>, and factorise expressions back into brackets.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m2_b" />
+            <span><strong>Activity 2 (Balance-Method Equations):</strong> Solve 10 two-step equations and equations with unknowns on both sides, writing one clean step per line.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m2_c" />
+            <span><strong>Activity 3 (<strong>y = mx + c</strong> Graphs):</strong> Complete a table of values for <strong>y = 2x + 1</strong> and <strong>y = &minus;x + 4</strong>, plot both lines, and circle the gradient (<strong>m</strong>) and y-intercept (<strong>c</strong>).</span>
+          </label>
+        </div>
+
+        <!-- STAGE 4: ENGLISH -->
+        <div class="stage-card" data-subj="english" data-tier="deep">
+          <div class="stage-top">
+            <h3>Stage 4: Real-Life Narrative &amp; Persuasive Transactional Writing</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE English</span>
+              <span class="energy-pill energy-deep">&#128308; Deep Work &bull; 50% of Language Grade</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://www.youtube.com/@mrbruff" target="_blank" rel="noopener noreferrer">Mr Bruff Paper 1 Q5 &amp; Paper 2 Q5 Masterclasses</a> &bull;
+            <a href="https://www.bbc.co.uk/bitesize/topics/zywfbk7" target="_blank" rel="noopener noreferrer">BBC Bitesize Writing Non-Fiction &amp; Fiction</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="e2_a" />
+            <span><strong>Activity 1 (Grounded Real-Life Story):</strong> Write a 300-word realistic narrative about a high-stakes moment (a match, a bold decision, or a turning point) using <em>Drop &rarr; Zoom &rarr; Shift &rarr; Echo</em>—no fantasy needed.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e2_b" />
+            <span><strong>Activity 2 (DAFOREST Persuasive Speech/Article):</strong> Write a 4-paragraph opinion piece on a topic you care about using Direct address, Facts, Rhetorical questions, and Triples.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e2_c" />
+            <span><strong>Activity 3 (Sentence &amp; Punctuation Upgrade):</strong> Rewrite 5 simple sentences to include a semicolon (;), a colon (:), a 1-sentence paragraph for impact, and ambitious vocabulary.</span>
+          </label>
+        </div>
+
+        <!-- STAGE 5: MATHS -->
+        <div class="stage-card" data-subj="maths" data-tier="steady">
+          <div class="stage-top">
+            <h3>Stage 5: Geometry, Pythagoras' Theorem &amp; Probability/Data</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE Maths</span>
+              <span class="energy-pill energy-steady">&#128993; Steady Work &bull; Visual &amp; Applied</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://corbettmaths.com/contents/" target="_blank" rel="noopener noreferrer">Corbettmaths Video 257 (Pythagoras), 40–49 (Area/Circles) &amp; 245 (Probability)</a> &bull;
+            <a href="https://www.mathsgenie.co.uk/gcse.html" target="_blank" rel="noopener noreferrer">Maths Genie Grade 4–5 Geometry</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="m3_a" />
+            <span><strong>Activity 1 (Pythagoras Right Triangles):</strong> Solve 6 problems finding both the longest side (hypotenuse) and a shorter side using <strong>a&sup2; + b&sup2; = c&sup2;</strong>.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m3_b" />
+            <span><strong>Activity 2 (Area, Perimeter &amp; Circles):</strong> Calculate area and circumference (<strong>&pi;r&sup2;</strong> and <strong>&pi;d</strong>) for circles and compound shapes like running tracks or room floorplans.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="m3_c" />
+            <span><strong>Activity 3 (Averages &amp; Two-Way Tables):</strong> Find Mean, Median, Mode, and Range from a set of real sports scores and complete a two-way probability table.</span>
+          </label>
+        </div>
+
+        <!-- STAGE 6: ENGLISH -->
+        <div class="stage-card" data-subj="english" data-tier="low">
+          <div class="stage-top">
+            <h3>Stage 6: English Literature Quote Bank &amp; Unseen Poetry Quick-Wins</h3>
+            <div class="badge-row">
+              <span class="subject-pill">GCSE English Lit</span>
+              <span class="energy-pill energy-low">&#128994; Low Drain &bull; ~15-Min Memory Wins</span>
+            </div>
+          </div>
+          <div class="where-box">
+            <strong>Where to Look:</strong>
+            <a href="https://www.physicsandmathstutor.com/english-revision/gcse/" target="_blank" rel="noopener noreferrer">Physics &amp; Maths Tutor (PMT) English Literature</a> &bull;
+            <a href="https://senecalearning.com/en-GB/" target="_blank" rel="noopener noreferrer">Seneca Learning GCSE English</a>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-step="e3_a" />
+            <span><strong>Activity 1 (5 "Swiss-Army-Knife" Quotes):</strong> Pick one school set text (e.g. <em>Macbeth</em>, <em>An Inspector Calls</em>, or <em>A Christmas Carol</em>) and memorise 5 short quotes that fit multiple themes.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e3_b" />
+            <span><strong>Activity 2 (10-Minute Unseen Poem Attack):</strong> Read one unseen poem and circle 4 things: Title meaning, 1 image/simile, the "Volta" (turning point), and the final mood.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="e3_c" />
+            <span><strong>Activity 3 (Seneca Active Recall Burst):</strong> Complete one 10-minute adaptive revision burst on Seneca Learning for either English Literature or Language SPaG.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: WHERE TO LOOK (CURATED FREE UK GCSE DIRECTORY)
+           ==================================================================== -->
+      <section id="panel-places" class="module-panel" role="tabpanel" aria-labelledby="tab-places">
+        <article class="hero-card">
+          <span class="studio-tag">100% Free Trusted UK GCSE Platforms</span>
+          <h2>Where to Look: Paige's Curated Catch-Up Hubs</h2>
+          <p>
+            Don't waste time searching random websites. Every hub below matches UK exam boards (AQA, Edexcel, OCR), explains topics in plain English, and includes free worked answers. Star your top favourites to keep them highlighted:
+          </p>
+        </article>
+
+        <div class="grid-2" id="places-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: STUDY BUDDY TIMER, CHEAT SHEETS & 5-YEAR GOAL PLANNER
+           ==================================================================== -->
+      <section id="panel-buddy" class="module-panel" role="tabpanel" aria-labelledby="tab-buddy">
+        <article class="hero-card">
+          <span class="studio-tag">Interactive Study Companion</span>
+          <h2>Energy-Paced Study Timer, Cheat Sheets &amp; Future Plan</h2>
+          <p>
+            Pick a sprint length that matches your energy right now, keep the Maths &amp; English cheat sheets open while you work, and connect every step to your 5-year goals.
+          </p>
+        </article>
+
+        <!-- Study Timer -->
+        <div class="timer-box no-print">
+          <span class="studio-tag" id="timer-mode-label">Steady Sprint Mode (15 Minutes)</span>
+          <div class="timer-readout" id="timer-display" aria-live="off">15:00</div>
+          <div class="timer-controls">
+            <button type="button" class="btn timer-preset-btn" data-mins="10" data-label="Low-Drain Warmup (10 Minutes)">10m Chill Warmup</button>
+            <button type="button" class="btn timer-preset-btn" data-mins="15" data-label="Steady Sprint Mode (15 Minutes)">15m Steady Sprint</button>
+            <button type="button" class="btn timer-preset-btn" data-mins="25" data-label="Deep Focus Block (25 Minutes)">25m Deep Focus</button>
+            <button type="button" class="btn btn-primary" id="timer-start-btn">Start Timer</button>
+            <button type="button" class="btn" id="timer-reset-btn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Maths & English Quick Cheat Sheets -->
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>GCSE Maths Bridge Formula Cheat Sheet</h3>
+            <ul>
+              <li><strong>Percentage Change:</strong> Original &times; Multiplier (e.g. +15% = &times;1.15; &minus;20% = &times;0.80).</li>
+              <li><strong>Ratio Sharing:</strong> Add ratio parts &rarr; Divide total by sum &rarr; Multiply each part.</li>
+              <li><strong>Straight Line Graph:</strong> <strong>y = mx + c</strong> (<strong>m</strong> = gradient/steepness, <strong>c</strong> = where line crosses y-axis).</li>
+              <li><strong>Pythagoras (Right Triangle):</strong> <strong>a&sup2; + b&sup2; = c&sup2;</strong> (<strong>c</strong> is always the longest side opposite the 90&deg; angle).</li>
+              <li><strong>Circles:</strong> Area = <strong>&pi;r&sup2;</strong> &bull; Circumference = <strong>&pi;d</strong>.</li>
+              <li><strong>Speed / Distance / Time:</strong> <strong>Speed = Distance &divide; Time</strong> &bull; <strong>Mean = Total &divide; Count</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>GCSE English Reading &amp; Writing Cheat Sheet</h3>
+            <ul>
+              <li><strong>WHAT – HOW – WHY (Reading Analysis):</strong>
+                <br /><em>What</em> is the writer showing? &rarr; <em>How</em> do they show it (quote + word/technique)? &rarr; <em>Why</em> does it affect the reader?</li>
+              <li><strong>DAFOREST (Persuasive Writing):</strong>
+                <br /><strong>D</strong>irect address, <strong>A</strong>lliteration/Anecdote, <strong>F</strong>acts, <strong>O</strong>pinions, <strong>R</strong>hetorical questions, <strong>E</strong>motive language, <strong>S</strong>tatistics, <strong>T</strong>riples (rule of three).</li>
+              <li><strong>Story Structure (Paper 1 Q5):</strong>
+                <br /><strong>Drop</strong> straight into action &rarr; <strong>Zoom</strong> into one detail &rarr; <strong>Shift</strong> mood/time &rarr; <strong>Echo</strong> your opening image at the end.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Paige's Study Buddy & 5-Year Goal Journal -->
+        <div class="info-card">
+          <h3>Paige's Study Buddy &amp; 5-Year Plan Notes (Auto-Saves Offline)</h3>
+          <div class="form-grid">
+            <div class="control-group">
+              <label for="sb-maths-focus">This Week's Maths Catch-Up Topic</label>
+              <input type="text" id="sb-maths-focus" class="control-input" placeholder="e.g. Percentage multipliers & solving 2-step equations" />
+            </div>
+            <div class="control-group">
+              <label for="sb-eng-focus">This Week's English Catch-Up Topic</label>
+              <input type="text" id="sb-eng-focus" class="control-input" placeholder="e.g. Paper 2 non-fiction comparison & DAFOREST speech" />
+            </div>
+            <div class="control-group">
+              <label for="sb-goal">How Passing GCSEs Powers My 5-Year Plan</label>
+              <input type="text" id="sb-goal" class="control-input" placeholder="e.g. Unlocks sixth form / college courses, sport & career independence" />
+            </div>
+          </div>
+          <div class="control-group" style="margin-bottom: 14px;">
+            <label for="sb-notes">My "Teach-Back" Rules, Tricky Formulas &amp; Favourite Quotes</label>
+            <textarea id="sb-notes" class="control-textarea" placeholder="Write rules in your own words after watching a video or finishing 5 practice questions..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="save-notes-btn">Save Study Buddy Notes</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: 10-QUESTION BRIDGE DIAGNOSTIC & PRACTICE QUIZ
+           ==================================================================== -->
+      <section id="panel-quiz" class="module-panel" role="tabpanel" aria-labelledby="tab-quiz">
+        <article class="hero-card">
+          <span class="studio-tag">Low-Stress Skill Check (5 Maths + 5 English)</span>
+          <h2>Years 8–10 Bridge Diagnostic &amp; Instant Feedback</h2>
+          <p>
+            This isn't a test—it's a GPS check to spot which topics you already crush and which stage in Tab 2 will give you the fastest boost. Answer what you can and click <strong>Check My Answers &amp; Get Study Plan</strong>:
+          </p>
+        </article>
+
+        <div id="quiz-container"></div>
+        <button type="button" class="btn btn-primary" id="grade-quiz-btn">Check My Answers &amp; Get Study Plan</button>
+
+        <div class="diag-box" id="diag-output" hidden>
+          <h3 style="margin-top: 0; color: var(--accent-success);" id="diag-heading">Study Buddy Diagnosis</h3>
+          <p id="diag-body" style="margin-bottom: 0;"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Arm-McL Academy &bull; Paige's GCSE Maths &amp; English Study Buddy (Offline-First HTML5)</span>
+      <span>WCAG 2.2 AA Accessible &bull; Energy-Matched Catch-Up &bull; Printable A4 Roadmap</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         SAFE STORAGE WRAPPER & 3-GATE OFFLINE BOOT CHECK
+         ======================================================================== */
+      const STORAGE_KEY = "arm_mcl_paige_gcse_buddy_v1";
+      const memoryStore = {};
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_err) {
+          /* Restricted storage fallback */
+        }
+        return memoryStore[STORAGE_KEY] || {
+          prefs: { energy: "all", theme: "ocean", irlen: "none", scale: "1", dyslexia: false },
+          selectedSpark: "",
+          steps: {},
+          pinnedPlaces: {},
+          sessionsDone: 0,
+          notes: { mathsFocus: "", engFocus: "", goal: "", body: "" },
+          quizAnswers: {},
+          quizScore: 0
+        };
+      }
+
+      function saveState(state) {
+        memoryStore[STORAGE_KEY] = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          /* Restricted storage fallback */
+        }
+      }
+
+      const state = loadState();
+
+      async function runThreeGateBootCheck() {
+        /* Gate 1: Storage Persistence */
+        const storagePill = document.getElementById("gate-storage");
+        try {
+          if (navigator.storage && navigator.storage.persist) {
+            await navigator.storage.persist();
+            const persisted = await navigator.storage.persisted();
+            if (persisted) {
+              storagePill.textContent = "Storage: Persistent Offline Active";
+              storagePill.classList.add("ok");
+            } else {
+              storagePill.textContent = "Storage: Temporary Cache — Export JSON Backup";
+              storagePill.classList.add("warn");
+            }
+          } else {
+            storagePill.textContent = "Storage: Local Auto-Save Active";
+            storagePill.classList.add("ok");
+          }
+        } catch (_err) {
+          storagePill.textContent = "Storage: Temporary Cache — Export JSON Backup";
+          storagePill.classList.add("warn");
+        }
+
+        /* Gate 2: Voice Synthesis Gate */
+        const voicePill = document.getElementById("gate-voice");
+        const ttsBtn = document.getElementById("tts-btn");
+        if ("speechSynthesis" in window) {
+          const checkVoices = () => {
+            const count = window.speechSynthesis.getVoices().length;
+            if (count > 0) {
+              ttsBtn.hidden = false;
+              voicePill.textContent = "Voice Reader: UK Audio Ready";
+              voicePill.classList.add("ok");
+            } else {
+              voicePill.textContent = "Voice Reader: Visual Mode Active";
+            }
+          };
+          checkVoices();
+          window.speechSynthesis.addEventListener("voiceschanged", checkVoices);
+        } else {
+          voicePill.textContent = "Voice Reader: Visual Mode Active";
+        }
+
+        /* Gate 3: Secure Context / Crypto Gate */
+        const cryptoPill = document.getElementById("gate-crypto");
+        if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+          cryptoPill.textContent = "Context: Secure Local Mode";
+          cryptoPill.classList.add("ok");
+        } else {
+          cryptoPill.textContent = "Context: Local LAN / File Mode (Auto-Save On)";
+          cryptoPill.classList.add("warn");
+        }
+      }
+
+      /* ========================================================================
+         NON-BLOCKING ARIA TOAST
+         ======================================================================== */
+      const toastEl = document.getElementById("status-toast");
+      const toastText = document.getElementById("status-text");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 5500);
+      }
+
+      document.getElementById("dismiss-toast-btn").addEventListener("click", () => {
+        toastEl.hidden = true;
+      });
+
+      /* ========================================================================
+         PRINT HANDLER
+         ======================================================================== */
+      document.getElementById("print-sheet-btn").addEventListener("click", () => {
+        const meta = document.getElementById("print-meta-line");
+        const goal = state.notes && state.notes.goal ? " | 5-Year Goal: " + state.notes.goal : "";
+        meta.textContent = "Years 8–10 Bridge Checklist + Where to Look + Maths & English Cheat Sheet" + goal;
+        window.print();
+      });
+
+      /* ========================================================================
+         FOCUS MY ENERGY ENGINE & DISPLAY PREFERENCES
+         ======================================================================== */
+      const energySelect = document.getElementById("energy-select");
+      const themeSelect = document.getElementById("theme-select");
+      const irlenSelect = document.getElementById("irlen-select");
+      const scaleSelect = document.getElementById("scale-select");
+      const dyslexiaBtn = document.getElementById("dyslexia-btn");
+      const energyHeading = document.getElementById("energy-heading");
+      const energyDoNow = document.getElementById("energy-do-now");
+      const energyQuickWin = document.getElementById("energy-quick-win");
+
+      const ENERGY_PLANS = {
+        all: {
+          heading: "⚡ Energy Match: All Catch-Up Modes Active",
+          doNow: "DO NOW: Start with Stage 1 (Maths Number & Percentages) or Stage 2 (English Real-Life Reading) in Tab 2—high-payoff foundations with clear worked answers.",
+          quickWin: "QUICK WIN (~5–10 min): Try the 10-question Bridge Diagnostic in Tab 5 or run a 10-minute Chill Warmup timer in Tab 4."
+        },
+        deep: {
+          heading: "🔴 Sharp & Ready Mode (Deep Work Bandwidth)",
+          doNow: "DO NOW: Tackle Stage 3 (Algebra Equations & Graphs) or Stage 4 (Real-Life Narrative & DAFOREST Persuasive Writing) while your focus is sharp.",
+          quickWin: "QUICK WIN (~10 min): Write a 2-sentence 'Teach-Back' rule in Tab 4 after solving 5 equations so the method locks in permanently."
+        },
+        steady: {
+          heading: "🟡 Steady & Practical Mode (Moderate Bandwidth)",
+          doNow: "DO NOW: Work through Stage 1 (Fractions, Percentages & Ratio), Stage 2 (English Reading Inference), or Stage 5 (Pythagoras & Area)—clear step-by-step practice without blank-page pressure.",
+          quickWin: "QUICK WIN (~5–10 min): Complete one Corbettmaths 5-a-day sheet from Tab 3."
+        },
+        low: {
+          heading: "🟢 Tired / Low Brainpower Mode (Low Drain Protection)",
+          doNow: "DO NOW: Protect your energy—do Stage 6 (English Quote Bank & 10-Min Seneca Burst) or watch one 5-minute video explanation with zero pressure to write essays today.",
+          quickWin: "QUICK WIN (~5 min): Star your top 3 catch-up websites in Tab 3 or jot down 1 career/5-year goal in Tab 4."
+        }
+      };
+
+      function applyPreferences() {
+        const p = state.prefs;
+        document.documentElement.setAttribute("data-energy", p.energy);
+        document.documentElement.setAttribute("data-theme", p.theme);
+        document.documentElement.setAttribute("data-irlen", p.irlen);
+        document.documentElement.setAttribute("data-dyslexia", String(p.dyslexia));
+        document.documentElement.style.setProperty("--font-scale", p.scale);
+
+        energySelect.value = p.energy;
+        themeSelect.value = p.theme;
+        irlenSelect.value = p.irlen;
+        scaleSelect.value = p.scale;
+        dyslexiaBtn.setAttribute("aria-pressed", String(p.dyslexia));
+        dyslexiaBtn.textContent = p.dyslexia ? "Dyslexia Spacing: On" : "Dyslexia Spacing: Off";
+
+        const plan = ENERGY_PLANS[p.energy] || ENERGY_PLANS.all;
+        energyHeading.textContent = plan.heading;
+        energyDoNow.textContent = plan.doNow;
+        energyQuickWin.textContent = plan.quickWin;
+
+        document.querySelectorAll(".stage-card").forEach((card) => {
+          const tier = card.getAttribute("data-tier");
+          if (p.energy === "all") {
+            card.classList.remove("dimmed", "highlighted");
+          } else if (tier === p.energy) {
+            card.classList.remove("dimmed");
+            card.classList.add("highlighted");
+          } else {
+            card.classList.add("dimmed");
+            card.classList.remove("highlighted");
+          }
+        });
+      }
+
+      energySelect.addEventListener("change", () => {
+        state.prefs.energy = energySelect.value;
+        saveState(state);
+        applyPreferences();
+        showToast("Matched catch-up tasks to your current brain energy.");
+      });
+
+      themeSelect.addEventListener("change", () => {
+        state.prefs.theme = themeSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      irlenSelect.addEventListener("change", () => {
+        state.prefs.irlen = irlenSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      scaleSelect.addEventListener("change", () => {
+        state.prefs.scale = scaleSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      dyslexiaBtn.addEventListener("click", () => {
+        state.prefs.dyslexia = !state.prefs.dyslexia;
+        saveState(state);
+        applyPreferences();
+      });
+
+      /* ========================================================================
+         TAB NAVIGATION & SUBJECT FILTER
+         ======================================================================== */
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".module-panel"));
+
+      function activateTab(targetId) {
+        stopSpeech();
+        tabButtons.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.getAttribute("data-target") === targetId));
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === targetId);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.getAttribute("data-target")));
+      });
+
+      document.getElementById("jump-roadmap-btn").addEventListener("click", () => {
+        activateTab("panel-roadmap");
+      });
+
+      document.querySelectorAll(".subj-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const subj = btn.getAttribute("data-subj");
+          document.querySelectorAll(".subj-filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          document.querySelectorAll(".stage-card").forEach((card) => {
+            const match = subj === "all" || card.getAttribute("data-subj") === subj;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      /* ========================================================================
+         VOICE READER (UK Speech Synthesis)
+         ======================================================================== */
+      const ttsBtn = document.getElementById("tts-btn");
+      const ttsLabel = document.getElementById("tts-label");
+      let isSpeaking = false;
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        isSpeaking = false;
+        ttsLabel.textContent = "Read Aloud";
+        ttsBtn.setAttribute("aria-pressed", "false");
+      }
+
+      ttsBtn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        const activePanel = document.querySelector(".module-panel.active");
+        if (!activePanel) return;
+        const utt = new SpeechSynthesisUtterance(activePanel.innerText.slice(0, 3600));
+        const uk = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("en-gb"));
+        if (uk) utt.voice = uk;
+        utt.lang = "en-GB";
+        utt.onend = stopSpeech;
+        utt.onerror = stopSpeech;
+        isSpeaking = true;
+        ttsLabel.textContent = "Stop Reading";
+        ttsBtn.setAttribute("aria-pressed", "true");
+        window.speechSynthesis.speak(utt);
+      });
+
+      /* ========================================================================
+         5 FRESH CATCH-UP SPARKS
+         ======================================================================== */
+      function renderSelectedSpark() {
+        const spark = state.selectedSpark;
+        document.getElementById("stat-spark").textContent = spark || "Not Picked Yet";
+        document.getElementById("stat-spark-sub").textContent = spark ? "Active Catch-Up Mindset" : "Pick 1 of 5 sparks in Tab 1";
+
+        document.querySelectorAll(".spark-card").forEach((card) => {
+          const btn = card.querySelector(".select-spark-btn");
+          const isMatch = btn && btn.getAttribute("data-spark") === spark;
+          card.classList.toggle("selected-spark", isMatch);
+          if (btn) btn.textContent = isMatch ? "Active Approach ✓" : "Choose This Approach";
+        });
+      }
+
+      document.querySelectorAll(".select-spark-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedSpark = btn.getAttribute("data-spark");
+          saveState(state);
+          renderSelectedSpark();
+          showToast("Locked in study approach: " + state.selectedSpark + "!");
+        });
+      });
+
+      /* ========================================================================
+         ROADMAP CHECKLISTS
+         ======================================================================== */
+      const stepInputs = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+
+      stepInputs.forEach((cb) => {
+        const key = cb.getAttribute("data-step");
+        cb.checked = Boolean(state.steps[key]);
+        cb.addEventListener("change", () => {
+          state.steps[key] = cb.checked;
+          saveState(state);
+          updateProgress();
+        });
+      });
+
+      /* ========================================================================
+         WHERE TO LOOK: CURATED FREE UK GCSE HUBS
+         ======================================================================== */
+      const STUDY_PLACES = [
+        {
+          id: "corbett",
+          subject: "GCSE Maths",
+          name: "Corbettmaths (corbettmaths.com)",
+          url: "https://corbettmaths.com/contents/",
+          howToUse: "Watch the 5-minute video on any Year 8–10 topic, do the matching 'Practice Questions' PDF, and use '5-a-day' (Numeracy or Foundation) for 10-minute daily warmups."
+        },
+        {
+          id: "mathsgenie",
+          subject: "GCSE Maths",
+          name: "Maths Genie (mathsgenie.co.uk)",
+          url: "https://www.mathsgenie.co.uk/gcse.html",
+          howToUse: "Topics are sorted strictly by GCSE Grade (Grade 1 to Grade 9). Start at Grade 3 and Grade 4 to seal Years 8–10 gaps cleanly before moving up."
+        },
+        {
+          id: "bitesize",
+          subject: "Maths & English",
+          name: "BBC Bitesize KS3 & GCSE (bbc.co.uk/bitesize)",
+          url: "https://www.bbc.co.uk/bitesize/levels/z98jmp3",
+          howToUse: "Read short, plain-English guides with clear diagrams and take the 10-question end-of-topic self-check quiz whenever a school lesson feels unfamiliar."
+        },
+        {
+          id: "oak",
+          subject: "Maths & English (Years 8–11)",
+          name: "Oak National Academy (thenational.academy)",
+          url: "https://www.thenational.academy/",
+          howToUse: "Search any Year 8, Year 9, or Year 10 lesson you missed. Every lesson has a short UK teacher video, worksheet, and starter/exit quiz."
+        },
+        {
+          id: "mrbruff",
+          subject: "GCSE English Language & Lit",
+          name: "Mr Bruff on YouTube (youtube.com/@mrbruff)",
+          url: "https://www.youtube.com/@mrbruff",
+          howToUse: "Watch his 6-minute breakdowns for Paper 1 & Paper 2 Questions 1–5 so you know the exact paragraph structure examiners reward."
+        },
+        {
+          id: "pmt",
+          subject: "English Lit & Maths",
+          name: "Physics & Maths Tutor (physicsandmathstutor.com)",
+          url: "https://www.physicsandmathstutor.com/english-revision/gcse/",
+          howToUse: "Download free 1-page character mind maps, theme summaries, and quote banks for your GCSE English Literature set texts."
+        },
+        {
+          id: "seneca",
+          subject: "Maths & English (Low Drain)",
+          name: "Seneca Learning (senecalearning.com)",
+          url: "https://senecalearning.com/en-GB/",
+          howToUse: "Best for tired/low-energy days: fast, bite-sized active recall questions that repeat tricky facts until they stick."
+        },
+        {
+          id: "savemyexams",
+          subject: "English Model Answers",
+          name: "Save My Exams GCSE English Notes",
+          url: "https://www.savemyexams.com/gcse/english-language/",
+          howToUse: "Read annotated Grade 5–9 sample paragraphs to see how real students weave short quotes into 'What–How–Why' sentences."
+        }
+      ];
+
+      function renderStudyPlaces() {
+        const grid = document.getElementById("places-grid");
+        grid.innerHTML = "";
+        STUDY_PLACES.forEach((place) => {
+          const isPinned = Boolean(state.pinnedPlaces && state.pinnedPlaces[place.id]);
+          const card = document.createElement("article");
+          card.className = "res-card" + (isPinned ? " pinned" : "");
+
+          const topDiv = document.createElement("div");
+          const pill = document.createElement("span");
+          pill.className = "subject-pill";
+          pill.textContent = place.subject;
+
+          const h3 = document.createElement("h3");
+          h3.textContent = place.name;
+
+          const p = document.createElement("p");
+          p.style.margin = "0";
+          p.innerHTML = "<strong>How to Use It:</strong> " + place.howToUse;
+
+          topDiv.appendChild(pill);
+          topDiv.appendChild(h3);
+          topDiv.appendChild(p);
+
+          const actions = document.createElement("div");
+          actions.className = "res-actions";
+
+          const link = document.createElement("a");
+          link.href = place.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "btn btn-primary";
+          link.textContent = "Open Hub ↗";
+
+          const pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "btn";
+          pinBtn.setAttribute("aria-pressed", String(isPinned));
+          pinBtn.textContent = isPinned ? "Starred Favourite ★" : "Star Favourite ☆";
+          pinBtn.addEventListener("click", () => {
+            if (!state.pinnedPlaces) state.pinnedPlaces = {};
+            state.pinnedPlaces[place.id] = !isPinned;
+            saveState(state);
+            renderStudyPlaces();
+          });
+
+          actions.appendChild(link);
+          actions.appendChild(pinBtn);
+
+          card.appendChild(topDiv);
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+      }
+
+      /* ========================================================================
+         STUDY TIMER (10m / 15m / 25m)
+         ======================================================================== */
+      const timerDisplay = document.getElementById("timer-display");
+      const timerModeLabel = document.getElementById("timer-mode-label");
+      const timerStartBtn = document.getElementById("timer-start-btn");
+      let totalSeconds = 15 * 60;
+      let remainingSeconds = totalSeconds;
+      let timerInterval = null;
+
+      function formatClock(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerStartBtn.textContent = "Start Timer";
+      }
+
+      document.querySelectorAll(".timer-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopTimer();
+          const mins = parseInt(btn.getAttribute("data-mins"), 10) || 15;
+          totalSeconds = mins * 60;
+          remainingSeconds = totalSeconds;
+          timerModeLabel.textContent = btn.getAttribute("data-label");
+          timerDisplay.textContent = formatClock(remainingSeconds);
+        });
+      });
+
+      timerStartBtn.addEventListener("click", () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        timerStartBtn.textContent = "Pause Timer";
+        timerInterval = setInterval(() => {
+          remainingSeconds--;
+          timerDisplay.textContent = formatClock(Math.max(0, remainingSeconds));
+          if (remainingSeconds <= 0) {
+            stopTimer();
+            state.sessionsDone = (state.sessionsDone || 0) + 1;
+            saveState(state);
+            updateProgress();
+            remainingSeconds = totalSeconds;
+            timerDisplay.textContent = formatClock(remainingSeconds);
+            showToast("Sprint complete! Logged +1 Study Session. Take a 5-minute stretch break!");
+          }
+        }, 1000);
+      });
+
+      document.getElementById("timer-reset-btn").addEventListener("click", () => {
+        stopTimer();
+        remainingSeconds = totalSeconds;
+        timerDisplay.textContent = formatClock(remainingSeconds);
+      });
+
+      /* ========================================================================
+         STUDY BUDDY & 5-YEAR GOAL NOTES
+         ======================================================================== */
+      const sbMaths = document.getElementById("sb-maths-focus");
+      const sbEng = document.getElementById("sb-eng-focus");
+      const sbGoal = document.getElementById("sb-goal");
+      const sbNotes = document.getElementById("sb-notes");
+
+      sbMaths.value = (state.notes && state.notes.mathsFocus) || "";
+      sbEng.value = (state.notes && state.notes.engFocus) || "";
+      sbGoal.value = (state.notes && state.notes.goal) || "";
+      sbNotes.value = (state.notes && state.notes.body) || "";
+
+      document.getElementById("save-notes-btn").addEventListener("click", () => {
+        state.notes = {
+          mathsFocus: sbMaths.value.trim(),
+          engFocus: sbEng.value.trim(),
+          goal: sbGoal.value.trim(),
+          body: sbNotes.value.trim()
+        };
+        saveState(state);
+        showToast("Saved Paige's Study Buddy Notes & 5-Year Goal link offline!");
+      });
+
+      /* ========================================================================
+         10-QUESTION BRIDGE DIAGNOSTIC QUIZ
+         ======================================================================== */
+      const QUIZ = [
+        {
+          id: "pq1",
+          stage: "Stage 1 (Maths: Percentages)",
+          q: "1. [Maths] A sports jacket costs £60 and is reduced by 15% in a sale. What is the new price?",
+          opts: ["£45", "£51", "£54"],
+          ans: 1,
+          exp: "10% of £60 is £6, and 5% is £3, so 15% off = £9 discount. £60 − £9 = £51 (or £60 × 0.85 = £51)."
+        },
+        {
+          id: "pq2",
+          stage: "Stage 1 (Maths: Ratio)",
+          q: "2. [Maths] £40 is shared between two friends in the ratio 3 : 5. How much is the larger share?",
+          opts: ["£25", "£15", "£24"],
+          ans: 0,
+          exp: "Add parts: 3 + 5 = 8 parts. £40 ÷ 8 = £5 per part. Larger share = 5 × £5 = £25."
+        },
+        {
+          id: "pq3",
+          stage: "Stage 3 (Maths: Algebra)",
+          q: "3. [Maths] Solve for x:   3x + 4 = 19",
+          opts: ["x = 7.6", "x = 5", "x = 15"],
+          ans: 1,
+          exp: "Subtract 4 from both sides: 3x = 15. Divide by 3: x = 5."
+        },
+        {
+          id: "pq4",
+          stage: "Stage 3 (Maths: Straight-Line Graphs)",
+          q: "4. [Maths] In the line equation y = 4x − 2, what is the gradient (steepness)?",
+          opts: ["−2", "4", "2"],
+          ans: 1,
+          exp: "In y = mx + c, m is always the gradient (4) and c is the y-intercept (−2)."
+        },
+        {
+          id: "pq5",
+          stage: "Stage 5 (Maths: Pythagoras)",
+          q: "5. [Maths] A right-angled triangle has two shorter sides of 6 cm and 8 cm. How long is the hypotenuse?",
+          opts: ["10 cm", "14 cm", "48 cm"],
+          ans: 0,
+          exp: "6² + 8² = 36 + 64 = 100. The square root of 100 is 10 cm."
+        },
+        {
+          id: "pq6",
+          stage: "Stage 2 (English: Language Analysis)",
+          q: "6. [English] 'The stadium roared like a waking giant.' Which language technique is used here?",
+          opts: ["Simile and personification", "Alliteration only", "A rhetorical question"],
+          ans: 0,
+          exp: "Using 'like' creates a simile, while giving the stadium human qualities ('roared', 'waking giant') is personification."
+        },
+        {
+          id: "pq7",
+          stage: "Stage 2 (English: What-How-Why)",
+          q: "7. [English] In a GCSE 'What – How – Why' analytical paragraph, what does the 'WHY' part explain?",
+          opts: ["The author's birthday", "Why the writer chose those words and how they make the reader feel or think", "How many pages long the book is"],
+          ans: 1,
+          exp: "Examiners award top marks when you explain the effect on the reader and the writer's intention."
+        },
+        {
+          id: "pq8",
+          stage: "Stage 4 (English: Persuasive Writing)",
+          q: "8. [English] What does the 'R' stand for in the DAFOREST persuasive writing checklist?",
+          opts: ["Rhyme", "Rhetorical question", "Repetition of every word"],
+          ans: 1,
+          exp: "Rhetorical questions ('Isn't it time we invested in youth sport?') hook the reader into agreeing with your argument."
+        },
+        {
+          id: "pq9",
+          stage: "Stage 4 (English: Punctuation)",
+          q: "9. [English] Which sentence uses a semicolon (;) correctly?",
+          opts: ["Training was tough; nobody gave up.", "I packed; trainers, water, and a towel.", "Although it rained; we still played."],
+          ans: 0,
+          exp: "A semicolon joins two closely related full sentences that could each stand alone."
+        },
+        {
+          id: "pq10",
+          stage: "Stage 6 (English Literature: Unseen Poetry)",
+          q: "10. [English] In poetry analysis, what is a 'volta'?",
+          opts: ["The rhymes at the start of line 1", "A turning point or shift in mood, tone, or argument", "The poet's surname"],
+          ans: 1,
+          exp: "Spotting the volta (turning point) in an unseen poem gives you an instant high-scoring structural point to write about."
+        }
+      ];
+
+      function buildQuiz() {
+        const container = document.getElementById("quiz-container");
+        container.innerHTML = "";
+        QUIZ.forEach((item) => {
+          const fs = document.createElement("fieldset");
+          fs.className = "quiz-q";
+          const legend = document.createElement("legend");
+          legend.textContent = item.q;
+          fs.appendChild(legend);
+
+          item.opts.forEach((opt, idx) => {
+            const label = document.createElement("label");
+            label.className = "quiz-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = item.id;
+            radio.value = String(idx);
+            if (state.quizAnswers[item.id] === idx) radio.checked = true;
+            radio.addEventListener("change", () => {
+              state.quizAnswers[item.id] = idx;
+              saveState(state);
+            });
+            const span = document.createElement("span");
+            span.textContent = opt;
+            label.appendChild(radio);
+            label.appendChild(span);
+            fs.appendChild(label);
+          });
+
+          const exp = document.createElement("div");
+          exp.className = "quiz-explanation";
+          exp.id = "exp-" + item.id;
+          exp.hidden = true;
+          fs.appendChild(exp);
+          container.appendChild(fs);
+        });
+      }
+
+      function gradeQuiz(silent) {
+        let score = 0;
+        let answered = 0;
+        const focusStages = new Set();
+
+        QUIZ.forEach((item) => {
+          const chosen = state.quizAnswers[item.id];
+          const exp = document.getElementById("exp-" + item.id);
+          if (typeof chosen === "number") {
+            answered++;
+            const ok = chosen === item.ans;
+            if (ok) {
+              score++;
+            } else {
+              focusStages.add(item.stage);
+            }
+            if (exp) {
+              exp.hidden = false;
+              exp.textContent = (ok ? "Spot on! " : "Good catch to review: ") + item.exp;
+            }
+          }
+        });
+
+        state.quizScore = score;
+        saveState(state);
+        updateProgress();
+
+        if (answered > 0) {
+          const diagBox = document.getElementById("diag-output");
+          const diagBody = document.getElementById("diag-body");
+          diagBox.hidden = false;
+          if (focusStages.size === 0 && answered === QUIZ.length) {
+            diagBody.textContent = "Brilliant work—10/10 across all Years 8–10 bridge topics! Jump straight into past-paper practice on Maths Genie and Mr Bruff in Tab 3.";
+          } else if (focusStages.size > 0) {
+            diagBody.textContent = "You scored " + score + "/" + answered + ". Your highest-value catch-up targets in Tab 2 right now are: " + Array.from(focusStages).join(", ") + ".";
+          } else {
+            diagBody.textContent = "You got " + score + "/" + answered + " so far! Answer the remaining questions to get your full personalised catch-up focus list.";
+          }
+        }
+
+        if (!silent) {
+          showToast("Diagnostic checked: " + score + " / " + QUIZ.length + " (" + answered + " answered).");
+        }
+      }
+
+      document.getElementById("grade-quiz-btn").addEventListener("click", () => gradeQuiz(false));
+
+      /* ========================================================================
+         PROGRESS & ARM-MCL ACADEMY SYNC
+         ======================================================================== */
+      function updateProgress() {
+        const doneSteps = stepInputs.filter((c) => c.checked).length;
+        const totalSteps = stepInputs.length;
+        document.getElementById("stat-steps").textContent = doneSteps + " / " + totalSteps;
+        document.getElementById("bar-steps").style.width = Math.round((doneSteps / totalSteps) * 100) + "%";
+        document.getElementById("pill-steps").textContent = doneSteps + "/" + totalSteps + " Tasks";
+
+        const qScore = state.quizScore || 0;
+        document.getElementById("stat-quiz").textContent = qScore + " / 10";
+        document.getElementById("bar-quiz").style.width = Math.round((qScore / 10) * 100) + "%";
+        document.getElementById("pill-quiz").textContent = qScore + "/10 Quiz";
+
+        document.getElementById("stat-sessions").textContent = (state.sessionsDone || 0) + " Done";
+      }
+
+      function buildSummary() {
+        const doneSteps = stepInputs.filter((c) => c.checked).length;
+        return [
+          "Arm-McL Academy — Course Progress Summary",
+          "Learner: Paige (15)",
+          "Course: GCSE Maths & English Years 8–10 Catch-Up Study Buddy",
+          "Study Approach: " + (state.selectedSpark || "Not selected yet"),
+          "Current Maths Focus: " + (state.notes.mathsFocus || "Stage 1 Number & Percentages"),
+          "Current English Focus: " + (state.notes.engFocus || "Stage 2 Reading & What-How-Why"),
+          "Catch-Up Tasks Completed: " + doneSteps + "/" + stepInputs.length,
+          "Bridge Diagnostic Score: " + (state.quizScore || 0) + "/10",
+          "Focus Timer Sprints Completed: " + (state.sessionsDone || 0),
+          "Date: " + new Date().toLocaleDateString("en-GB")
+        ].join("\n");
+      }
+
+      document.getElementById("copy-academy-btn").addEventListener("click", async () => {
+        const summary = buildSummary();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(summary);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Copied Paige's GCSE catch-up progress! Paste it into Arm-McL Academy to log her work.");
+        } catch (_err) {
+          showToast("Ready to log: " + summary.replace(/\n/g, " | "));
+        }
+      });
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const payload = {
+          academy: "Arm-McL Academy",
+          learner: "Paige",
+          course: "GCSE Maths & English Years 8-10 Study Buddy",
+          exported_at: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "paige-gcse-study-buddy.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded Paige's GCSE Study Buddy backup JSON.");
+      });
+
+      /* ========================================================================
+         INIT
+         ======================================================================== */
+      runThreeGateBootCheck();
+      applyPreferences();
+      renderSelectedSpark();
+      renderStudyPlaces();
+      buildQuiz();
+      gradeQuiz(true);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
